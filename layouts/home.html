@@ -1,0 +1,150 @@
+{{/* Home Page */}}
+{{ define "main" }}
+{{ $author := hugo.Data.author }}
+{{ $caps := hugo.Data.capabilities }}
+
+<main>
+  <!-- Hero Section -->
+  <section class="relative px-8 py-24 md:py-40 flex flex-col items-start max-w-5xl mx-auto overflow-hidden">
+    {{/* Glow decoration */}}
+    <div class="absolute top-10 left-0 w-64 h-64 bg-secondary-container/10 blur-[120px] -z-10 pointer-events-none"></div>
+
+    {{/* Status badge */}}
+    <div class="flex items-center gap-2 mb-6 flex-row-reverse">
+      <div class="h-[1px] w-12 bg-[#30363D]"></div>
+      <span class="text-secondary-container font-mono text-sm tracking-widest">● SYSTEM_ONLINE</span>
+    </div>
+
+    {{/* Name */}}
+    <h1 class="font-display text-[64px] md:text-[96px] font-black text-on-surface leading-tight tracking-tighter mb-4">
+      {{ $author.name }}
+    </h1>
+
+    {{/* Tagline */}}
+    <p class="font-mono text-secondary-container mb-6 text-xl md:text-2xl">
+      {{ $author.tagline }}
+    </p>
+
+    {{/* Bio */}}
+    <p class="max-w-2xl text-on-surface-variant text-body-base mb-12 text-lg leading-relaxed border-r-4 border-secondary-container pr-6">
+      {{ $author.bio_paragraph1 }}
+    </p>
+
+    {{/* CTAs */}}
+    <div class="flex flex-wrap gap-4">
+      <a href="/projects" class="px-8 py-3 bg-secondary-container text-on-secondary font-bold font-mono hover:bg-white transition-all duration-300 flex items-center gap-2 border border-secondary-container">
+        مشاهده پروژه‌ها
+        <span class="material-symbols-outlined text-sm" style="font-variation-settings:'FILL' 0,'wght' 400,'GRAD' 0,'opsz' 24">arrow_left_alt</span>
+      </a>
+      <a href="/posts" class="px-8 py-3 border border-[#30363D] text-on-surface font-mono hover:border-secondary-container hover:bg-secondary-container/5 transition-all duration-300">
+        خواندن وبلاگ
+      </a>
+      <a href="/contact" class="px-8 py-3 border border-tertiary text-tertiary font-mono hover:bg-tertiary hover:text-on-tertiary transition-all duration-300">
+        ارتباط با من
+      </a>
+    </div>
+
+    {{/* Terminal decoration */}}
+    <div class="mt-20 w-full max-w-3xl bg-[#161B22] border border-[#30363D] shadow-2xl p-4 font-mono text-xs hidden md:block">
+      <div class="flex items-center gap-1.5 mb-3 border-b border-[#30363D] pb-2 flex-row-reverse">
+        <span class="text-slate-500 ml-4">{{ lower $author.handle }}@architect_os: ~</span>
+        <div class="w-3 h-3 rounded-full bg-secondary-container"></div>
+        <div class="w-3 h-3 rounded-full bg-tertiary"></div>
+        <div class="w-3 h-3 rounded-full bg-error"></div>
+      </div>
+      <div class="space-y-1">
+        <p class="text-secondary-container"><span class="text-slate-500">$</span> whoami --verbose</p>
+        <p class="text-slate-300">&gt;&gt; NAME: {{ $author.name }}</p>
+        {{ range $author.roles }}<p class="text-slate-300">&gt;&gt; {{ .label }}: {{ .value }}</p>{{ end }}
+        <p class="text-slate-300">&gt;&gt; STATUS: <span class="animate-pulse text-secondary-container">BUILDING...</span></p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Capabilities Bento Grid -->
+  <section class="px-8 py-20 max-w-7xl mx-auto">
+    <h3 class="font-mono text-secondary-container text-xs tracking-widest mb-10 flex items-center gap-4 flex-row-reverse">
+      SELECTED_CAPABILITIES
+      <span class="material-symbols-outlined" style="font-variation-settings:'FILL' 0,'wght' 400,'GRAD' 0,'opsz' 24">grid_view</span>
+    </h3>
+
+    <div class="grid grid-cols-1 md:grid-cols-12 gap-6 auto-rows-[200px]">
+
+      {{/* Large featured card */}}
+      {{ range where $caps "size" "large" }}
+      <div class="md:col-span-8 md:row-span-2 bg-[#161B22] border border-[#30363D] p-8 flex flex-col justify-end relative overflow-hidden group">
+        <div class="absolute inset-0 bg-gradient-to-br from-secondary-container/5 to-transparent pointer-events-none"></div>
+        <div class="absolute inset-0 opacity-5 group-hover:opacity-10 transition-opacity" style="background-image:radial-gradient(#00f4fe 1px,transparent 1px);background-size:32px 32px;"></div>
+        <div class="relative z-10">
+          <span class="text-xs font-mono text-secondary-container mb-2 block">{{ .id }} / {{ .slug }}</span>
+          <h4 class="text-2xl font-bold mb-4">{{ .title }}</h4>
+          <p class="text-on-surface-variant max-w-md">{{ .description }}</p>
+        </div>
+      </div>
+      {{ end }}
+
+      {{/* Small top card */}}
+      {{ range where $caps "size" "small-top" }}
+      <div class="md:col-span-4 md:row-span-1 bg-[#161B22] border border-secondary-container/30 p-6 flex flex-col justify-between hover:border-secondary-container transition-colors">
+        <span class="material-symbols-outlined text-secondary-container" style="font-variation-settings:'FILL' 0,'wght' 400,'GRAD' 0,'opsz' 24">{{ .icon }}</span>
+        <div>
+          <h4 class="font-bold text-lg">{{ .title }}</h4>
+          <p class="text-sm text-on-surface-variant">{{ .description }}</p>
+        </div>
+      </div>
+      {{ end }}
+
+      {{/* Tall card */}}
+      {{ range where $caps "size" "small-tall" }}
+      <div class="md:col-span-4 md:row-span-2 bg-[#161B22] border border-[#30363D] p-6 flex flex-col justify-center items-center text-center hover:border-secondary-container transition-colors group">
+        <div class="w-16 h-16 bg-secondary-container/10 border border-secondary-container rounded-full flex items-center justify-center mb-4">
+          <span class="material-symbols-outlined text-secondary-container text-3xl" style="font-variation-settings:'FILL' 0,'wght' 400,'GRAD' 0,'opsz' 24">{{ .icon }}</span>
+        </div>
+        <h4 class="font-bold text-xl mb-2">{{ .title }}</h4>
+        <p class="text-sm text-on-surface-variant">{{ .description }}</p>
+      </div>
+      {{ end }}
+
+      {{/* Small bottom card */}}
+      {{ range where $caps "size" "small-bottom" }}
+      <div class="md:col-span-4 md:row-span-1 bg-[#161B22] border border-[#30363D] p-6 flex items-center gap-4 hover:border-tertiary transition-colors">
+        <span class="material-symbols-outlined text-tertiary" style="font-variation-settings:'FILL' 0,'wght' 400,'GRAD' 0,'opsz' 24">{{ .icon }}</span>
+        <div>
+          <h4 class="font-bold">{{ .title }}</h4>
+          <p class="text-xs text-on-surface-variant">{{ .description }}</p>
+        </div>
+      </div>
+      {{ end }}
+
+    </div>
+  </section>
+
+  <!-- Recent Posts Teaser -->
+  {{ $posts := where site.RegularPages "Section" "posts" }}
+  {{ if $posts }}
+  <section class="px-8 py-16 max-w-7xl mx-auto border-t border-[#30363D]">
+    <div class="flex justify-between items-center mb-10 flex-row-reverse">
+      <h3 class="font-mono text-secondary-container text-xs tracking-widest flex items-center gap-4 flex-row-reverse">
+        LATEST_TRANSMISSIONS
+        <span class="material-symbols-outlined" style="font-variation-settings:'FILL' 0,'wght' 400,'GRAD' 0,'opsz' 24">rss_feed</span>
+      </h3>
+      <a href="/posts" class="font-mono text-xs text-slate-500 hover:text-secondary-container transition-colors">VIEW_ALL →</a>
+    </div>
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+      {{ range first 3 $posts }}
+      <a href="{{ .RelPermalink }}" class="bg-[#161B22] border border-[#30363D] p-6 hover:border-secondary-container transition-all duration-300 group block">
+        <div class="flex justify-between items-start mb-4 flex-row-reverse">
+          <span class="font-mono text-[10px] text-slate-500">{{ .Date.Format "2006/01/02" }}</span>
+          {{ with .Params.tags }}{{ range first 1 . }}<span class="font-mono text-[10px] text-tertiary">{{ . }}</span>{{ end }}{{ end }}
+        </div>
+        <h4 class="font-bold text-on-surface mb-3 group-hover:text-secondary-container transition-colors text-right">{{ .Title }}</h4>
+        <p class="text-sm text-on-surface-variant line-clamp-3 text-right">{{ .Summary }}</p>
+      </a>
+      {{ end }}
+    </div>
+  </section>
+  {{ end }}
+
+</main>
+{{ end }}
+

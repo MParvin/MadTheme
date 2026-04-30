@@ -1,0 +1,23 @@
+# ============================================================
+# TIMELINE / WORK HISTORY — Shown on the About page
+# ============================================================
+# side: left | right  (alternates for visual timeline effect)
+# accent: secondary-container (cyan) | tertiary (amber)
+
+- period: "2023 — Present"
+  role: "Senior Infrastructure Architect"
+  description: "Designing distributed systems using artificial intelligence to optimize workloads and automate complex engineering processes."
+  side: left
+  accent: secondary-container
+
+- period: "2021 — 2023"
+  role: "DevOps Lead"
+  description: "Implementing CI/CD pipelines and managing large-scale Kubernetes clusters across multiple cloud providers."
+  side: right
+  accent: tertiary
+
+- period: "2018 — 2021"
+  role: "Backend Developer"
+  description: "Building high-performance microservices and API gateways in Go and Python for high-traffic platforms."
+  side: left
+  accent: secondary-container

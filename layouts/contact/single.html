@@ -1,0 +1,104 @@
+{{/* Contact Page */}}
+{{ define "main" }}
+{{ $author := hugo.Data.author }}
+{{ $contacts := hugo.Data.contacts }}
+
+<main class="px-6 md:px-16 py-16 min-h-screen" style="background-image:radial-gradient(rgba(0,244,254,0.05) 1px,transparent 1px);background-size:24px 24px;">
+  <div class="max-w-4xl mx-auto space-y-16 relative z-10">
+
+    <!-- Header -->
+    <header class="space-y-4">
+      <div class="flex items-center gap-2 flex-row-reverse">
+        <span class="font-code-sm text-code-sm text-emerald-400 tracking-widest uppercase">● ESTABLISHING_CONNECTION</span>
+        <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
+      </div>
+      <h1 class="font-display text-display text-on-surface leading-tight">در تماس باشید.</h1>
+      <p class="font-body-base text-body-base text-on-surface-variant max-w-xl text-right">
+        برای همکاری در پروژه‌ها، مشاوره فنی یا صرفاً گپ زدن درباره تکنولوژی، می‌توانید از طریق{{ if $author.contact_form_action }} فرم زیر یا{{ end }} شبکه‌های اجتماعی با من در ارتباط باشید.
+      </p>
+    </header>
+
+    <!-- Bento Grid -->
+    <div class="grid grid-cols-1 md:grid-cols-12 gap-6">
+
+      <!-- Contact Methods -->
+      <div class="md:col-span-5 space-y-6">
+        <div class="bg-[#161B22] border border-[#30363D] p-6 group hover:border-cyan-400 transition-all duration-300">
+          <div class="flex justify-between items-start mb-6 flex-row-reverse">
+            <span class="font-code-sm text-[10px] text-slate-500">INFO.SH</span>
+            <div class="flex gap-1">
+              <div class="w-2 h-2 rounded-full bg-surface-container-highest"></div>
+              <div class="w-2 h-2 rounded-full bg-surface-container-highest"></div>
+              <div class="w-2 h-2 rounded-full bg-surface-container-highest"></div>
+            </div>
+          </div>
+          <div class="space-y-8">
+            {{ range $contacts.items }}
+            <div class="space-y-2">
+              <span class="font-code-sm text-[10px] text-cyan-400 block uppercase tracking-widest text-right">{{ .type }}</span>
+              <a class="font-display text-headline-md text-on-surface hover:text-cyan-400 transition-colors block underline decoration-slate-700 underline-offset-8 text-right" href="{{ .href }}" rel="noopener noreferrer">
+                {{ .value }}
+              </a>
+            </div>
+            {{ end }}
+          </div>
+        </div>
+
+        <!-- Location card -->
+        <div class="bg-[#161B22] border border-[#30363D] p-6 overflow-hidden relative group h-40 flex flex-col justify-between">
+          <span class="font-code-sm text-[10px] text-slate-500 uppercase text-right block">محل زندگی من</span>
+          <div class="font-headline-md text-headline-md text-on-surface text-right">{{ $author.location }}</div>
+        </div>
+      </div>
+
+      <!-- Contact Form -->
+      <div class="md:col-span-7 bg-[#161B22] border border-[#30363D] p-8">
+        <div class="mb-8 border-b border-[#30363D] pb-4 flex justify-between items-center flex-row-reverse">
+          <h2 class="font-headline-md text-headline-md text-cyan-400">ارسال پیام</h2>
+          <span class="font-code-sm text-[10px] text-slate-500 uppercase tracking-tighter">PORT: 443_SECURE</span>
+        </div>
+        <form class="space-y-6" {{ with $author.contact_form_action }}action="{{ . }}" method="POST"{{ end }}>
+          <div class="space-y-2 group">
+            <label class="font-code-sm text-code-sm text-slate-400 group-focus-within:text-cyan-400 transition-colors block text-right">نام شما</label>
+            <input name="name" type="text" required
+              class="w-full bg-[#0D1117] border border-[#30363D] focus:border-cyan-400 focus:ring-0 text-on-surface p-3 font-body-base outline-none transition-all text-right"
+              placeholder="نام شما">
+          </div>
+          <div class="space-y-2 group">
+            <label class="font-code-sm text-code-sm text-slate-400 group-focus-within:text-cyan-400 transition-colors block text-right">ایمیل</label>
+            <input name="email" type="email" required
+              class="w-full bg-[#0D1117] border border-[#30363D] focus:border-cyan-400 focus:ring-0 text-on-surface p-3 font-body-base outline-none transition-all"
+              placeholder="آدرس ایمیل" dir="ltr">
+          </div>
+          <div class="space-y-2 group">
+            <label class="font-code-sm text-code-sm text-slate-400 group-focus-within:text-cyan-400 transition-colors block text-right">پیام</label>
+            <textarea name="message" required rows="4"
+              class="w-full bg-[#0D1117] border border-[#30363D] focus:border-cyan-400 focus:ring-0 text-on-surface p-3 font-body-base outline-none transition-all resize-none text-right"
+              placeholder="متن پیام شما..."></textarea>
+          </div>
+          <button type="submit" class="w-full group relative overflow-hidden bg-transparent border border-cyan-400 py-4 px-6 transition-all duration-300 hover:bg-cyan-400">
+            <span class="relative z-10 font-code-sm text-code-sm text-cyan-400 group-hover:text-[#0D1117] flex items-center justify-center gap-2">
+ارسال پیام
+              <span class="material-symbols-outlined text-sm" style="font-variation-settings:'FILL' 0,'wght' 400,'GRAD' 0,'opsz' 24">send</span>
+            </span>
+          </button>
+        </form>
+      </div>
+
+    </div>
+
+    <!-- Status ticker -->
+    <div class="border-y border-[#30363D] py-4 overflow-hidden">
+      <div class="flex flex-row-reverse gap-12 font-mono text-[10px] text-slate-600 uppercase tracking-[0.3em] whitespace-nowrap">
+        {{ range $author.ticker }}
+        <span class="flex items-center gap-2">
+          <span class="w-1 h-1 rounded-full bg-emerald-400"></span>
+          {{ . }}
+        </span>
+        {{ end }}
+      </div>
+    </div>
+
+  </div>
+</main>
+{{ end }}

@@ -1,0 +1,111 @@
+# ============================================================
+# PROJECTS — Define your projects here
+# ============================================================
+# status options: DEPLOYED | IN_PROGRESS | IDEA | PROTOTYPING | PAUSED | BETA | LIVE
+# featured: true → displayed as large card at top of projects page
+# accent: error | cyan | amber (only for special cards like security tools)
+
+- id: "001"
+  name: "AI Auto Coder"
+  status: "DEPLOYED"
+  featured: true
+  description: "Intelligent automated code generation system based on advanced language models with the ability to understand project structure and inject optimized code into the development pipeline."
+  tags:
+    - PYTHON
+    - PYTORCH
+    - LLM_CORE
+    - DOCKER
+  notes: "Implement multi-agent consensus for code verification before deployment. Reduce latency via edge-inference."
+  github: ""
+  demo: ""
+
+- id: "002"
+  name: "PaaS2"
+  status: "IN_PROGRESS"
+  description: "Second generation Platform as a Service focused on simplified containerization and real-time resource monitoring at high scale."
+  tags:
+    - GO
+    - K8S
+    - REDIS
+  github: ""
+
+- id: "003"
+  name: "ParsOps"
+  status: "DEPLOYED"
+  description: "Suite of automation tools for development team operations in local environments and continuous testing."
+  tags:
+    - SHELL
+    - ANSIBLE
+  github: ""
+
+- id: "004"
+  name: "FastKB"
+  status: "IDEA"
+  description: "Ultra-fast knowledge base with semantic indexing for technical engineering teams."
+  tags:
+    - RUST
+    - ELASTIC
+  github: ""
+
+- id: "005"
+  name: "Searchta"
+  status: "DEPLOYED"
+  description: "Dedicated search engine for technical documentation with smart filtering based on versioning."
+  tags:
+    - NODEJS
+    - TYPESCRIPT
+  github: ""
+
+- id: "006"
+  name: "ChatAI"
+  status: "PROTOTYPING"
+  description: "Interactive interface for connecting to various LLMs while maintaining full user privacy."
+  tags:
+    - NEXT.JS
+  github: ""
+
+- id: "007"
+  name: "Megamon"
+  status: "LIVE"
+  description: "Distributed monitoring system for tracking microservice health across multiple data centers."
+  tags:
+    - GRAFANA
+    - PROMETHEUS
+  github: ""
+
+- id: "008"
+  name: "nLoad"
+  status: "DEPLOYED"
+  description: "Network stress testing and load testing tool capable of simulating thousands of simultaneous requests."
+  tags:
+    - C++
+  github: ""
+
+- id: "009"
+  name: "Codelyzer"
+  status: "BETA"
+  description: "Static code analyzer for identifying security vulnerabilities and optimizing algorithm performance."
+  tags:
+    - LLVM
+    - GO
+  github: ""
+
+- id: "010"
+  name: "RedTeam Suite"
+  status: "DEPLOYED"
+  description: "Specialized tools for penetration testing and security assessment of large-scale infrastructure."
+  tags:
+    - GO
+    - C
+  accent: "error"
+  github: ""
+
+- id: "011"
+  name: "Gooy"
+  status: "LIVE"
+  description: "Persian speech-to-text processing platform with high accuracy in recognizing various accents."
+  tags:
+    - TENSORFLOW
+    - PYTHON
+  accent: "cyan"
+  github: ""

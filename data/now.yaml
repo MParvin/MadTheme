@@ -1,0 +1,70 @@
+# ============================================================
+# NOW PAGE — Current focus, active projects, and system status
+# ============================================================
+
+system_load: 24   # percentage (0-100)
+
+# Active / current projects shown on the Now dashboard
+active_projects:
+  - name: "AI Auto Coder"
+    priority: "High"
+    progress: 68
+    status: "ACTIVE"
+    uptime: "142h"
+    version: "v0.9.1-beta"
+    description: "Developing an intelligent system for automating coding cycles and testing in large-scale projects."
+    terminal_file: "ai_autocoder.sh"
+    featured: true
+
+  - name: "PaaS2 Infrastructure"
+    priority: "Medium"
+    progress: 45
+    status: "IN_PROGRESS"
+    description: "Redesigning the platform-as-a-service with focus on security and distributed computing."
+    terminal_file: "paas_v2_deploy.sh"
+    featured: false
+
+  - name: "ParsOps Pipeline"
+    priority: "Low"
+    progress: 15
+    status: "PAUSED"
+    description: "Native CI/CD automation tool localized for Persian developer ecosystems."
+    terminal_file: "pars_ops.log"
+    featured: false
+
+# Mental bandwidth indicators
+neural_load:
+  - label: RESEARCH
+    value: 85
+  - label: EXECUTION
+    value: 42
+  - label: RECOVERY
+    value: 15
+
+# Activity log entries
+system_log:
+  - date: "1402/12/10"
+    type: UPDATE
+    message: "Base architecture of parallel processing section completed. Starting integration phase with local LLM."
+  - date: "1402/12/05"
+    type: SYSTEM
+    message: "Temporary suspension of ParsOps project. Resources focused on PaaS2 infrastructure."
+  - date: "1402/11/28"
+    type: DEPLOY
+    message: "Alpha version of monitoring dashboard for PaaS2 deployed on internal network."
+  - date: "1402/11/20"
+    type: INIT
+    message: "Started research phase on load distribution optimization algorithms for cloud networks."
+
+# Current media / fuel
+reading:
+  title: "Designing Data-Intensive Applications"
+  author: "Martin Kleppmann"
+
+listening:
+  title: "Synthesized Echoes - Deep Focus"
+  subtitle: "Ambient Lo-fi Playlist"
+
+fuel:
+  title: "Ethiopian Yirgacheffe"
+  subtitle: "V60 / Single Origin"

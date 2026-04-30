@@ -1,0 +1,79 @@
+{{/* Blog Single Post */}}
+{{ define "main" }}
+{{ $author := hugo.Data.author }}
+
+<main class="px-8 py-16 max-w-3xl mx-auto">
+
+  <!-- Post Header -->
+  <header class="mb-12">
+    <div class="flex items-center gap-3 mb-6 flex-row-reverse">
+      <a href="/posts" class="font-mono text-xs text-slate-500 hover:text-secondary-container transition-colors">← وبلاگ</a>
+      <span class="text-slate-600">/</span>
+      <time class="font-mono text-[10px] text-slate-500">{{ .Date.Format "2006/01/02" }}</time>
+    </div>
+
+    {{ with .Params.tags }}
+    <div class="flex flex-wrap gap-2 mb-4 flex-row-reverse">
+      {{ range . }}
+      <span class="px-2 py-1 font-mono text-[10px] text-tertiary bg-tertiary-container border border-tertiary/20">{{ . }}</span>
+      {{ end }}
+    </div>
+    {{ end }}
+
+    <h1 class="font-display text-[40px] md:text-[56px] font-black text-on-surface leading-tight mb-6 text-right">
+      {{ .Title }}
+    </h1>
+
+    {{ with .Params.description }}
+    <p class="text-on-surface-variant text-body-base text-right border-r-4 border-secondary-container pr-4">{{ . }}</p>
+    {{ end }}
+
+    <!-- Meta bar -->
+    <div class="mt-8 pt-6 border-t border-[#30363D] flex items-center justify-between flex-row-reverse">
+      <div class="flex items-center gap-3 flex-row-reverse">
+        <div class="w-8 h-8 rounded bg-surface-container-highest border border-[#30363D] flex items-center justify-center">
+          <span class="material-symbols-outlined text-cyan-400 text-sm" style="font-variation-settings:'FILL' 0,'wght' 400,'GRAD' 0,'opsz' 24">architecture</span>
+        </div>
+        <span class="font-mono text-xs text-on-surface-variant">{{ $author.name }}</span>
+      </div>
+      <div class="flex items-center gap-4 font-mono text-[10px] text-slate-500">
+        <span>{{ .ReadingTime }} MIN READ</span>
+        <span class="w-1 h-1 rounded-full bg-slate-600"></span>
+        <span>{{ len .Content | humanize }}</span>
+      </div>
+    </div>
+  </header>
+
+  <!-- Post Content -->
+  <article class="prose prose-invert prose-sm md:prose-base max-w-none
+    prose-headings:font-headline-md prose-headings:text-on-surface prose-headings:text-right
+    prose-p:text-on-surface-variant prose-p:leading-relaxed prose-p:text-right
+    prose-a:text-secondary-container prose-a:no-underline hover:prose-a:underline
+    prose-strong:text-on-surface
+    prose-code:text-tertiary prose-code:bg-tertiary-container prose-code:px-1 prose-code:rounded prose-code:font-mono prose-code:text-sm prose-code:before:content-none prose-code:after:content-none
+    prose-pre:bg-[#161B22] prose-pre:border prose-pre:border-[#30363D] prose-pre:font-mono
+    prose-blockquote:border-r-4 prose-blockquote:border-secondary-container prose-blockquote:pr-4 prose-blockquote:not-italic prose-blockquote:text-on-surface-variant
+    prose-hr:border-[#30363D]
+    prose-ul:text-right prose-ol:text-right
+    ">
+    {{ .Content }}
+  </article>
+
+  <!-- Navigation -->
+  <nav class="mt-16 pt-8 border-t border-[#30363D] grid grid-cols-1 md:grid-cols-2 gap-6">
+    {{ with .PrevInSection }}
+    <a href="{{ .RelPermalink }}" class="border border-[#30363D] p-4 hover:border-secondary-container transition-colors group">
+      <span class="font-mono text-[10px] text-slate-500 block mb-2">← PREV_TRANSMISSION</span>
+      <span class="text-on-surface group-hover:text-secondary-container transition-colors text-right block">{{ .Title }}</span>
+    </a>
+    {{ end }}
+    {{ with .NextInSection }}
+    <a href="{{ .RelPermalink }}" class="border border-[#30363D] p-4 hover:border-secondary-container transition-colors group md:text-right">
+      <span class="font-mono text-[10px] text-slate-500 block mb-2">NEXT_TRANSMISSION →</span>
+      <span class="text-on-surface group-hover:text-secondary-container transition-colors block text-right">{{ .Title }}</span>
+    </a>
+    {{ end }}
+  </nav>
+
+</main>
+{{ end }}

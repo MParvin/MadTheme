@@ -1,0 +1,187 @@
+{{/* Now Page — Live system dashboard */}}
+{{ define "main" }}
+{{ $now := hugo.Data.now }}
+{{ $author := hugo.Data.author }}
+
+{{/* Log type color map */}}
+{{ $logColor := dict
+  "UPDATE" "text-emerald-400"
+  "DEPLOY" "text-cyan-400"
+  "SYSTEM" "text-tertiary"
+  "INIT"   "text-emerald-400"
+}}
+
+<main class="px-6 md:px-10 py-10 max-w-6xl mx-auto">
+
+  <!-- Page Header -->
+  <section class="mb-12 border-b border-[#30363D] pb-8">
+    <div class="flex items-center gap-2 text-secondary-fixed-dim mb-4 flex-row-reverse">
+      <span class="font-mono text-code-sm uppercase tracking-widest">Live System Dashboard / Current Focus</span>
+      <span class="material-symbols-outlined text-sm" style="font-variation-settings:'FILL' 0,'wght' 400,'GRAD' 0,'opsz' 24">pace</span>
+    </div>
+    <h1 class="font-display text-display text-on-surface mb-4 leading-none">وضعیت فعلی سیستم</h1>
+    <p class="text-on-surface-variant text-body-base max-w-2xl leading-relaxed text-right">
+      این صفحه نمایی زنده از فعالیت‌های جاری، پروژه‌های فعال و اولویت‌های ذهنی من است. چیزی شبیه به <code class="font-mono text-tertiary bg-tertiary-container px-1">htop</code> برای زندگی حرفه‌ای.
+    </p>
+  </section>
+
+  <!-- Active Projects Bento -->
+  <div class="grid grid-cols-1 md:grid-cols-12 gap-6 mb-12">
+
+    {{/* Featured project */}}
+    {{ range where $now.active_projects "featured" true }}
+    <div class="md:col-span-8 bg-surface-container border border-secondary-fixed-dim/30 overflow-hidden relative group">
+      <div class="absolute top-0 right-0 left-0 h-1 bg-secondary-fixed-dim/20">
+        <div class="bg-secondary-fixed-dim h-full shadow-[0_0_10px_rgba(0,220,229,0.5)]" style="width: {{ .progress }}%"></div>
+      </div>
+      <div class="p-6">
+        <div class="flex justify-between items-start mb-6 flex-row-reverse">
+          <div class="text-right">
+            <span class="inline-flex items-center gap-2 px-2 py-1 bg-secondary-fixed-dim/10 text-secondary-fixed-dim font-mono text-[10px] uppercase mb-3">
+              <span class="w-1.5 h-1.5 rounded-full bg-secondary-fixed-dim animate-pulse"></span>
+              Priority: {{ .priority }}
+            </span>
+            <h2 class="text-headline-md font-bold mb-2">{{ .name }}</h2>
+            <p class="text-on-surface-variant text-body-base">{{ .description }}</p>
+          </div>
+          <span class="material-symbols-outlined text-4xl text-secondary-fixed-dim opacity-20 group-hover:opacity-100 transition-opacity" style="font-variation-settings:'FILL' 0,'wght' 400,'GRAD' 0,'opsz' 24">auto_fix_high</span>
+        </div>
+        <div class="grid grid-cols-2 md:grid-cols-4 gap-4 mt-8 border-t border-[#30363D] pt-6">
+          <div class="space-y-1 text-right">
+            <div class="text-[10px] text-slate-500 font-mono uppercase">Progress</div>
+            <div class="text-xl font-mono text-secondary-fixed">{{ .progress }}%</div>
+          </div>
+          <div class="space-y-1 text-right">
+            <div class="text-[10px] text-slate-500 font-mono uppercase">Status</div>
+            <div class="text-xl font-mono text-emerald-400">{{ .status }}</div>
+          </div>
+          {{ with .uptime }}
+          <div class="space-y-1 text-right">
+            <div class="text-[10px] text-slate-500 font-mono uppercase">Uptime</div>
+            <div class="text-xl font-mono">{{ . }}</div>
+          </div>
+          {{ end }}
+          {{ with .version }}
+          <div class="space-y-1 text-right">
+            <div class="text-[10px] text-slate-500 font-mono uppercase">Version</div>
+            <div class="text-xl font-mono">{{ . }}</div>
+          </div>
+          {{ end }}
+        </div>
+      </div>
+    </div>
+    {{ end }}
+
+    {{/* Neural Load Card */}}
+    <div class="md:col-span-4 bg-surface-container border border-[#30363D] p-6 flex flex-col justify-between">
+      <div>
+        <div class="flex justify-between items-center mb-6 flex-row-reverse">
+          <span class="font-mono text-xs uppercase text-slate-500">Neural Load</span>
+          <span class="material-symbols-outlined text-tertiary" style="font-variation-settings:'FILL' 0,'wght' 400,'GRAD' 0,'opsz' 24">psychology</span>
+        </div>
+        <div class="space-y-6">
+          {{ range $now.neural_load }}
+          <div class="space-y-2">
+            <div class="flex justify-between text-[11px] font-mono flex-row-reverse">
+              <span>{{ .label }}</span>
+              <span class="text-secondary-fixed">{{ .value }}%</span>
+            </div>
+            <div class="h-1.5 bg-surface-container-highest overflow-hidden">
+              <div class="h-full bg-secondary-fixed" style="width: {{ .value }}%"></div>
+            </div>
+          </div>
+          {{ end }}
+        </div>
+      </div>
+      <div class="mt-6 pt-4 border-t border-[#30363D] text-[10px] font-mono text-slate-500 leading-tight text-right">
+        SYSTEM_HEALTH: STABLE<br>
+        LAST_SYNC: {{ now.Format "15:04" }} UTC
+      </div>
+    </div>
+
+    {{/* Other active projects */}}
+    {{ range where $now.active_projects "featured" false }}
+    <div class="md:col-span-6 bg-surface-container border border-[#30363D] overflow-hidden group hover:border-cyan-400/50 transition-all">
+      <div class="p-1 bg-[#30363D] flex items-center gap-1.5 px-3 flex-row-reverse">
+        <span class="text-[10px] font-mono text-slate-400">{{ .terminal_file }}</span>
+        <div class="w-2 h-2 rounded-full {{ if eq .status "PAUSED" }}bg-slate-600{{ else }}bg-[#27c93f]{{ end }}"></div>
+        <div class="w-2 h-2 rounded-full bg-[#ffbd2e]"></div>
+        <div class="w-2 h-2 rounded-full bg-[#ff5f56]"></div>
+      </div>
+      <div class="p-6">
+        <h3 class="text-headline-md font-bold text-on-surface mb-2 text-right">{{ .name }}</h3>
+        <p class="text-on-surface-variant text-body-base mb-6 line-clamp-2 text-right">{{ .description }}</p>
+        <div class="flex items-center justify-between flex-row-reverse">
+          <span class="px-3 py-1 bg-surface-container-highest border border-[#30363D] font-mono text-xs {{ if eq .status "PAUSED" }}text-slate-400{{ else }}text-secondary-fixed{{ end }}">
+            ● {{ .status }}
+          </span>
+          <span class="font-mono text-xs text-slate-500">{{ .progress }}%</span>
+        </div>
+      </div>
+    </div>
+    {{ end }}
+
+  </div>
+
+  <!-- System Event Log -->
+  <section class="bg-surface-container border border-[#30363D] overflow-hidden mb-12">
+    <div class="p-4 border-b border-[#30363D] bg-surface-container-high flex justify-between items-center flex-row-reverse">
+      <div class="flex items-center gap-2 font-mono text-xs uppercase tracking-widest text-on-surface flex-row-reverse">
+        System Event Logs
+        <span class="material-symbols-outlined text-xs" style="font-variation-settings:'FILL' 0,'wght' 400,'GRAD' 0,'opsz' 24">list</span>
+      </div>
+      <div class="text-[10px] font-mono text-secondary-fixed-dim">FILTER: ALL_ENTRIES</div>
+    </div>
+    <div class="font-mono text-xs">
+      {{ range $now.system_log }}
+      {{ $color := index $logColor .type | default "text-slate-400" }}
+      <div class="flex border-b border-[#30363D] hover:bg-[#1C2128] last:border-0 flex-row-reverse">
+        <div class="p-4 w-32 border-r border-[#30363D] text-slate-500 text-left">{{ .date }}</div>
+        <div class="p-4 flex-1 text-on-surface-variant leading-relaxed text-right">
+          <span class="{{ $color }}">[{{ .type }}]</span> {{ .message }}
+        </div>
+      </div>
+      {{ end }}
+    </div>
+  </section>
+
+  <!-- Reading / Listening / Fuel -->
+  <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+
+    {{ with $now.reading }}
+    <div class="bg-surface-container-low border border-[#30363D] p-6 relative overflow-hidden group">
+      <div class="absolute -bottom-4 -left-4 opacity-5 group-hover:opacity-10 transition-opacity">
+        <span class="material-symbols-outlined text-8xl" style="font-variation-settings:'FILL' 1,'wght' 400,'GRAD' 0,'opsz' 24">book</span>
+      </div>
+      <h4 class="font-mono text-xs text-slate-500 uppercase mb-4 tracking-widest text-right">Currently Reading</h4>
+      <p class="text-on-surface font-bold mb-1 text-right">{{ .title }}</p>
+      {{ with .author }}<p class="text-xs text-on-surface-variant text-right">{{ . }}</p>{{ end }}
+    </div>
+    {{ end }}
+
+    {{ with $now.listening }}
+    <div class="bg-surface-container-low border border-[#30363D] p-6 relative overflow-hidden group">
+      <div class="absolute -bottom-4 -left-4 opacity-5 group-hover:opacity-10 transition-opacity">
+        <span class="material-symbols-outlined text-8xl" style="font-variation-settings:'FILL' 1,'wght' 400,'GRAD' 0,'opsz' 24">headphones</span>
+      </div>
+      <h4 class="font-mono text-xs text-slate-500 uppercase mb-4 tracking-widest text-right">Listening To</h4>
+      <p class="text-on-surface font-bold mb-1 text-right">{{ .title }}</p>
+      {{ with .subtitle }}<p class="text-xs text-on-surface-variant text-right">{{ . }}</p>{{ end }}
+    </div>
+    {{ end }}
+
+    {{ with $now.fuel }}
+    <div class="bg-surface-container-low border border-[#30363D] p-6 relative overflow-hidden group">
+      <div class="absolute -bottom-4 -left-4 opacity-5 group-hover:opacity-10 transition-opacity">
+        <span class="material-symbols-outlined text-8xl" style="font-variation-settings:'FILL' 1,'wght' 400,'GRAD' 0,'opsz' 24">coffee</span>
+      </div>
+      <h4 class="font-mono text-xs text-slate-500 uppercase mb-4 tracking-widest text-right">Fuel Level</h4>
+      <p class="text-on-surface font-bold mb-1 text-right">{{ .title }}</p>
+      {{ with .subtitle }}<p class="text-xs text-on-surface-variant text-right">{{ . }}</p>{{ end }}
+    </div>
+    {{ end }}
+
+  </div>
+
+</main>
+{{ end }}

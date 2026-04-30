@@ -1,0 +1,52 @@
+{{/* Sidebar Navigation — Desktop only (right side in RTL) */}}
+{{ $author := hugo.Data.author }}
+
+<aside class="hidden lg:flex fixed top-0 right-0 h-full w-64 border-l border-[#30363D] bg-[#0D1117] flex-col z-40 pt-14">
+
+  {{/* Profile block */}}
+  <div class="p-6 border-b border-[#30363D]">
+    <div class="flex items-center gap-3 flex-row-reverse">
+      <div class="w-10 h-10 rounded bg-surface-container-highest flex items-center justify-center border border-[#30363D] overflow-hidden">
+        {{ if fileExists "static/avatar.jpg" }}
+          <img src="{{ "avatar.jpg" | relURL }}" alt="{{ $author.name }}" class="w-full h-full object-cover grayscale hover:grayscale-0 transition-all duration-500">
+        {{ else if fileExists "static/avatar.png" }}
+          <img src="{{ "avatar.png" | relURL }}" alt="{{ $author.name }}" class="w-full h-full object-cover grayscale hover:grayscale-0 transition-all duration-500">
+        {{ else }}
+          <span class="material-symbols-outlined text-cyan-400" style="font-variation-settings:'FILL' 0,'wght' 400,'GRAD' 0,'opsz' 24">architecture</span>
+        {{ end }}
+      </div>
+      <div class="text-right">
+        <p class="text-cyan-400 font-mono text-sm font-bold tracking-widest uppercase">{{ $author.handle }}</p>
+        <p class="text-slate-500 font-mono text-[10px]">{{ $author.system_version }}</p>
+      </div>
+    </div>
+  </div>
+
+  {{/* Navigation links */}}
+  <nav class="flex-1 py-4">
+    {{ range site.Menus.main }}
+      {{ $isActive := false }}
+      {{ if and $.IsHome (eq .Identifier "home") }}{{ $isActive = true }}{{ end }}
+      {{ if and (not $.IsHome) (eq $.Section (strings.TrimPrefix "/" .URL | strings.TrimSuffix "/")) }}{{ $isActive = true }}{{ end }}
+      <a href="{{ .URL }}" class="{{ if $isActive }}text-cyan-400 bg-[#161B22] border-r-2 border-cyan-400 font-bold{{ else }}text-slate-400 hover:text-slate-100 hover:bg-[#21262D]{{ end }} px-4 py-3 flex flex-row-reverse items-center justify-start gap-3 transition-colors duration-150 font-mono text-sm">
+        <span class="material-symbols-outlined" style="font-variation-settings:'FILL' 0,'wght' 400,'GRAD' 0,'opsz' 24">{{ .Params.icon }}</span>
+        <span>{{ .Name }}</span>
+      </a>
+    {{ end }}
+  </nav>
+
+  {{/* System load indicator */}}
+  {{ $now := hugo.Data.now }}
+  <div class="p-4 border-t border-[#30363D]">
+    <div class="bg-surface-container-low p-3 border border-[#30363D]">
+      <div class="flex justify-between items-center mb-1 flex-row-reverse">
+        <span class="text-[10px] text-on-surface-variant font-mono uppercase">System Load</span>
+        <span class="text-[10px] text-secondary-fixed-dim font-mono">{{ $now.system_load }}%</span>
+      </div>
+      <div class="w-full bg-surface-container-highest h-1 overflow-hidden">
+        <div class="bg-secondary-fixed-dim h-full" style="width: {{ $now.system_load }}%"></div>
+      </div>
+    </div>
+  </div>
+
+</aside>

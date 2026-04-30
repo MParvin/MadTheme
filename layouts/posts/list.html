@@ -1,0 +1,81 @@
+{{/* Blog List Page */}}
+{{ define "main" }}
+
+<main class="px-8 py-16 max-w-5xl mx-auto">
+
+  <!-- Header -->
+  <div class="mb-16 border-b border-[#30363D] pb-8">
+    <div class="flex items-center gap-2 mb-4 flex-row-reverse">
+      <span class="font-mono text-secondary-container text-[10px] uppercase tracking-widest">TRANSMISSION_LOG</span>
+      <span class="w-2 h-2 rounded-full bg-secondary-container animate-pulse"></span>
+    </div>
+    <h1 class="font-display text-display text-on-surface mb-4">وبلاگ</h1>
+    <p class="text-on-surface-variant text-body-base max-w-2xl text-right">
+      نوشته‌ها و تحلیل‌هایی درباره DevOps، Kubernetes، هوش مصنوعی و طراحی سیستم.
+    </p>
+  </div>
+
+  <!-- Tag filters -->
+  {{ $allTags := slice }}
+  {{ range .Pages }}
+    {{ range .Params.tags }}
+      {{ $allTags = $allTags | append . }}
+    {{ end }}
+  {{ end }}
+  {{ $uniqueTags := $allTags | uniq }}
+  {{ if $uniqueTags }}
+  <div class="flex flex-wrap gap-2 mb-12 flex-row-reverse">
+    {{ range $uniqueTags }}
+    <span class="px-3 py-1 bg-surface-container border border-[#30363D] font-mono text-xs text-on-surface-variant hover:border-secondary-container hover:text-secondary-container transition-colors cursor-pointer">
+      {{ . }}
+    </span>
+    {{ end }}
+  </div>
+  {{ end }}
+
+  <!-- Posts list -->
+  <div class="space-y-6">
+    {{ range .Pages }}
+    <article class="border border-[#30363D] bg-surface-container-low p-6 hover:border-secondary-container/50 transition-all duration-300 group">
+      <a href="{{ .RelPermalink }}" class="block">
+        <div class="flex justify-between items-start mb-4 flex-row-reverse">
+          <div class="flex items-center gap-3 flex-row-reverse">
+            <time class="font-mono text-[10px] text-slate-500">{{ .Date.Format "2006/01/02" }}</time>
+            {{ with .Params.tags }}
+            <div class="flex gap-2 flex-row-reverse">
+              {{ range first 3 . }}
+              <span class="font-mono text-[10px] text-tertiary bg-tertiary-container px-2 py-0.5">{{ . }}</span>
+              {{ end }}
+            </div>
+            {{ end }}
+          </div>
+          {{ if .Params.draft }}
+          <span class="font-mono text-[10px] text-slate-500 border border-[#30363D] px-2 py-0.5">DRAFT</span>
+          {{ end }}
+        </div>
+        <h2 class="font-headline-md text-on-surface mb-3 group-hover:text-secondary-container transition-colors text-right">
+          {{ .Title }}
+        </h2>
+        <p class="text-on-surface-variant text-sm leading-relaxed line-clamp-3 text-right">
+          {{ .Summary }}
+        </p>
+        <div class="mt-4 flex items-center gap-2 justify-start">
+          <span class="font-mono text-xs text-secondary-container">READ_MORE →</span>
+          <span class="font-mono text-[10px] text-slate-600">{{ .ReadingTime }} min read</span>
+        </div>
+      </a>
+    </article>
+    {{ else }}
+    <div class="border border-[#30363D] bg-surface-container-lowest p-16 text-center">
+      <span class="material-symbols-outlined text-4xl text-slate-600 block mb-4" style="font-variation-settings:'FILL' 0,'wght' 400,'GRAD' 0,'opsz' 24">rss_feed</span>
+      <p class="font-mono text-slate-500 text-sm">NO_TRANSMISSIONS_YET</p>
+      <p class="text-on-surface-variant text-xs mt-2">اولین پست خود را در <code class="text-tertiary">content/posts/</code> بنویسید</p>
+    </div>
+    {{ end }}
+  </div>
+
+  <!-- Pagination -->
+  {{ template "_internal/pagination.html" . }}
+
+</main>
+{{ end }}

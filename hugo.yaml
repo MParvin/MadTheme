@@ -1,0 +1,59 @@
+baseURL: https://example.org/
+languageCode: fa
+defaultContentLanguage: fa
+
+title: Portfolio
+
+params:
+  description: "A DevOps & AI Systems portfolio"
+
+# Language direction for RTL support
+languages:
+  fa:
+    languageName: Farsi
+    languageDirection: rtl
+    weight: 1
+
+menus:
+  main:
+  - name: خانه
+    pageRef: /
+    weight: 10
+    identifier: home
+    params:
+      icon: home
+  - name: درباره من
+    pageRef: /about
+    weight: 20
+    identifier: about
+    params:
+      icon: person_search
+  - name: پروژه‌ها
+    pageRef: /projects
+    weight: 30
+    identifier: projects
+    params:
+      icon: terminal
+  - name: وبلاگ
+    pageRef: /posts
+    weight: 40
+    identifier: blog
+    params:
+      icon: rss_feed
+  - name: اکنون
+    pageRef: /now
+    weight: 50
+    identifier: now
+    params:
+      icon: pace
+  - name: تماس
+    pageRef: /contact
+    weight: 60
+    identifier: contact
+    params:
+      icon: alternate_email
+
+module:
+  hugoVersion:
+    extended: false
+    min: 0.146.0

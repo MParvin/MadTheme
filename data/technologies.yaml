@@ -1,0 +1,45 @@
+# ============================================================
+# TECH STACK — Add/remove technologies to personalize your stack
+# ============================================================
+# icon: Material Symbols icon name (https://fonts.google.com/icons)
+# category: infra | language | ai | frontend | database | other
+
+- name: Kubernetes
+  icon: cloud_done
+  category: infra
+
+- name: Docker
+  icon: deployed_code
+  category: infra
+
+- name: Golang
+  icon: code
+  category: language
+
+- name: AI Agents
+  icon: psychology
+  category: ai
+
+- name: LLMs
+  icon: memory
+  category: ai
+
+- name: Terraform
+  icon: dns
+  category: infra
+
+- name: Ansible
+  icon: settings_ethernet
+  category: infra
+
+- name: Python
+  icon: code_blocks
+  category: language
+
+- name: Redis
+  icon: database
+  category: database
+
+- name: Prometheus
+  icon: monitoring
+  category: infra

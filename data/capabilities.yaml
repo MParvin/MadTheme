@@ -1,0 +1,32 @@
+# ============================================================
+# HOME PAGE CAPABILITIES — Bento grid items on the home page
+# ============================================================
+# size: large (col-span-8 row-span-2) | small-top | small-tall | small-bottom
+# icon: Material Symbols icon name
+
+- id: "01"
+  slug: "CLOUD_NATIVE"
+  title: "Kubernetes & Infrastructure"
+  description: "Managing distributed clusters, CI/CD automation and cloud resource optimization using Terraform and Ansible."
+  size: large
+
+- id: "02"
+  slug: "AI_INTEGRATION"
+  title: "AI Integration"
+  description: "Developing LLM-based systems and automating processes with artificial intelligence."
+  size: small-top
+  icon: psychology
+
+- id: "03"
+  slug: "GOLANG_DEV"
+  title: "High Performance Go"
+  description: "Writing fast and secure microservices in Go for high-traffic systems."
+  size: small-tall
+  icon: code
+
+- id: "04"
+  slug: "OBSERVABILITY"
+  title: "Observability"
+  description: "Prometheus & Grafana dashboarding and alerting."
+  size: small-bottom
+  icon: monitoring

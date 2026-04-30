@@ -1,0 +1,16 @@
+<!DOCTYPE html>
+<html class="dark" dir="{{ site.Language.LanguageDirection | default "rtl" }}" lang="{{ site.Language.LanguageCode | default "fa" }}">
+<head>
+  {{ partial "head.html" . }}
+</head>
+<body class="bg-[#0b141c] text-[#dae3ee] antialiased min-h-screen overflow-x-hidden">
+  {{/* Scanline overlay */}}
+  <div class="fixed inset-0 pointer-events-none z-30" style="background:linear-gradient(to bottom,transparent 50%,rgba(0,244,254,0.015) 50%);background-size:100% 4px;"></div>
+  {{ partial "topnav.html" . }}
+  {{ partial "sidebar.html" . }}
+  <div class="lg:mr-64 flex flex-col min-h-screen pt-14">
+    {{ block "main" . }}{{ end }}
+    {{ partial "footer.html" . }}
+  </div>
+</body>
+</html>

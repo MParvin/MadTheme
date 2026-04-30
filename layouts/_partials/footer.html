@@ -1,0 +1,28 @@
+{{/* Footer */}}
+{{ $author := hugo.Data.author }}
+{{ $contacts := hugo.Data.contacts }}
+
+<footer class="w-full border-t border-[#30363D] py-6 bg-[#0D1117] mt-auto">
+  <div class="flex flex-col md:flex-row-reverse items-center justify-between px-8 max-w-7xl mx-auto gap-4">
+
+    {{/* Social links */}}
+    <div class="flex flex-row-reverse items-center gap-6 font-mono text-[10px] uppercase tracking-widest text-slate-600">
+      {{ range $contacts.footer_links }}
+        <a href="{{ .href }}" class="hover:text-secondary-container transition-colors" rel="noopener noreferrer">{{ .label }}</a>
+      {{ end }}
+    </div>
+
+    {{/* Copyright */}}
+    <div class="text-slate-500 font-mono text-[10px] uppercase tracking-widest">
+      &copy; {{ now.Year }} {{ upper $author.handle }} | SYSTEM_READY
+    </div>
+
+    {{/* Status dot */}}
+    <div class="flex items-center gap-2">
+      <div class="w-2 h-2 rounded-full bg-secondary-container animate-pulse"></div>
+      <span class="text-slate-400 font-mono text-[10px]">ALL SYSTEMS OPERATIONAL</span>
+    </div>
+
+  </div>
+</footer>
+

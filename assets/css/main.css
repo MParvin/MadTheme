@@ -1,0 +1,83 @@
+/* =============================================================
+   KernelAesthetic Theme — Custom Styles
+   Tailwind CDN handles utilities; this file adds the special
+   visual effects that cannot be expressed inline.
+   ============================================================= */
+
+/* --- Global body grid pattern --- */
+body {
+  background-color: #0b141c;
+  background-image:
+    linear-gradient(rgba(48, 54, 61, 0.15) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(48, 54, 61, 0.15) 1px, transparent 1px);
+  background-size: 40px 40px;
+}
+
+/* --- Scanline CRT effect --- */
+.scanline {
+  background: linear-gradient(
+    to bottom,
+    transparent 50%,
+    rgba(0, 244, 254, 0.015) 50%
+  );
+  background-size: 100% 4px;
+}
+
+/* --- Terminal dot-grid background --- */
+.terminal-grid {
+  background-image: radial-gradient(#30363D 1px, transparent 1px);
+  background-size: 24px 24px;
+}
+
+/* --- Material Symbols base settings --- */
+.material-symbols-outlined {
+  font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  vertical-align: middle;
+  line-height: 1;
+}
+
+/* --- Custom scrollbar --- */
+::-webkit-scrollbar { width: 4px; height: 4px; }
+::-webkit-scrollbar-track { background: #0d1117; }
+::-webkit-scrollbar-thumb { background: #30363d; border-radius: 2px; }
+::-webkit-scrollbar-thumb:hover { background: #00f4fe; }
+
+/* --- Prose RTL fixes for blog posts --- */
+.prose blockquote {
+  border-right: 4px solid #00f4fe;
+  border-left: none;
+  padding-right: 1rem;
+  padding-left: 0;
+}
+.prose pre { direction: ltr; text-align: left; }
+
+/* --- Blinking cursor animation --- */
+@keyframes blink { 0%, 100% { opacity: 1; } 50% { opacity: 0; } }
+.cursor-blink::after {
+  content: '_';
+  animation: blink 1s step-end infinite;
+  color: #00f4fe;
+}
+
+/* --- Status dot pulse --- */
+@keyframes status-pulse {
+  0%, 100% { opacity: 1; box-shadow: 0 0 0 0 rgba(0,244,254,0.4); }
+  50% { opacity: 0.7; box-shadow: 0 0 0 6px rgba(0,244,254,0); }
+}
+.status-dot-blink { animation: status-pulse 2s ease-in-out infinite; }
+
+/* --- Line clamp --- */
+.line-clamp-2 { display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+.line-clamp-3 { display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
+
+/* --- Mobile bottom nav padding --- */
+@media (max-width: 768px) { body { padding-bottom: 4rem; } }
+
+
+a {
+  color: #00e;
+  text-decoration: none;
+}

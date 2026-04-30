@@ -1,0 +1,68 @@
+# ============================================================
+# PERSONAL INFORMATION — Edit this file to customize the theme
+# ============================================================
+
+name: "Your Name"
+handle: "YOUR_OS"           # Displayed in sidebar and topnav (e.g. ARCHITECT_OS)
+tagline: "DEVOPS // AI BUILDER // SYSTEM ARCHITECT"
+system_version: "v1.0.0-stable"
+
+location: "Your City, Country"
+location_coords: "0.0000° N, 0.0000° E"
+
+# Main bio (shown on About page - supports multiple paragraphs via multiline YAML)
+bio_paragraph1: "Your first bio paragraph here. Describe your background, expertise, and what drives you."
+bio_paragraph2: "Your second bio paragraph here. Focus on your current direction, research interests, or unique angle."
+
+bio_short: "ساخت سیستم، نه فقط کد."   # Short tagline shown on About hero (Farsi)
+philosophy: "Building systems, not just software"
+philosophy_label: "فلسفه کاری: ساختارگرایی خودکار (Automated Structuralism)"
+
+year: 2024
+available_for: "New Projects"
+response_time: "within 24h"
+
+# Status badges shown on About and Home hero
+roles:
+  - label: "ROLE"
+    value: "DEVOPS_ENGINEER"
+    dot: "text-secondary-container"
+  - label: "SPECIALIZATION"
+    value: "AI_SYSTEMS"
+    dot: "text-tertiary"
+  - label: "STATUS"
+    value: "ACTIVE_BUILDER"
+    dot: "text-error"
+
+# Social links
+social:
+  email: "hello@example.com"
+  telegram: "@yourhandle"
+  telegram_url: "https://t.me/yourhandle"
+  github: "yourgithub"
+  github_url: "https://github.com/yourgithub"
+  linkedin: ""
+  linkedin_url: ""
+
+# Contact form endpoint (e.g. Formspree: https://formspree.io/f/your-id)
+# Leave empty to hide the form
+contact_form_action: ""
+
+# Footer status ticker messages
+ticker:
+  - "AVAILABLE FOR NEW PROJECTS"
+  - "UPTIME: 99.9%"
+  - "RESPONDING WITHIN 24H"
+  - "ENCRYPTED_COMMUNICATION"
+
+# Skill stats displayed on About page
+stats:
+  - label: "Reliability"
+    value: 98
+    color: "bg-secondary-container"
+  - label: "Scalability"
+    value: 92
+    color: "bg-tertiary"
+  - label: "Automation"
+    value: 96
+    color: "bg-secondary-container"

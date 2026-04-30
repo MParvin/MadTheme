@@ -1,0 +1,20 @@
+# ============================================================
+# CONTACT INFORMATION
+# ============================================================
+
+items:
+  - type: "آدرس ایمیل"
+    value: "hello@example.com"
+    href: "mailto:hello@example.com"
+
+  - type: "آدرس تلگرام"
+    value: "@yourhandle"
+    href: "https://t.me/yourhandle"
+
+footer_links:
+  - label: "Telegram"
+    href: "https://t.me/yourhandle"
+  - label: "Email"
+    href: "mailto:hello@example.com"
+  - label: "GitHub"
+    href: "https://github.com/yourgithub"

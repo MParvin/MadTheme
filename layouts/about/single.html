@@ -1,0 +1,158 @@
+{{/* About Page */}}
+{{ define "main" }}
+{{ $author := hugo.Data.author }}
+{{ $tech := hugo.Data.technologies }}
+{{ $timeline := hugo.Data.timeline }}
+
+<main class="px-6 md:px-12 py-16 max-w-5xl mx-auto" style="background-image:radial-gradient(#30363D 1px,transparent 1px);background-size:24px 24px;">
+
+  <!-- Hero Section -->
+  <section class="mb-16 border border-[#30363D] bg-surface-container-lowest p-8 relative overflow-hidden">
+    <div class="relative z-10">
+      <div class="flex items-center gap-2 mb-6 flex-row-reverse">
+        <span class="font-mono text-secondary-container text-label-caps uppercase tracking-widest">System Personnel Profile</span>
+        <span class="w-2 h-2 rounded-full bg-secondary-container"></span>
+      </div>
+      <h1 class="font-display text-display text-on-surface mb-4">{{ $author.name }}</h1>
+      <p class="font-headline-md text-cyan-400 max-w-2xl border-r-2 border-cyan-400 pr-4">
+        {{ $author.bio_short }}
+      </p>
+      {{/* Role badges */}}
+      <div class="mt-8 flex flex-wrap gap-4 font-mono text-code-sm">
+        {{ range $author.roles }}
+        <span class="bg-[#161B22] border border-[#30363D] px-3 py-1 text-on-surface-variant flex items-center gap-2">
+          <span class="{{ .dot }}">●</span> {{ .label }}: {{ .value }}
+        </span>
+        {{ end }}
+      </div>
+    </div>
+  </section>
+
+  <!-- Bento Grid -->
+  <div class="grid grid-cols-1 md:grid-cols-12 gap-6">
+
+    <!-- Bio Card -->
+    <div class="md:col-span-8 border border-[#30363D] bg-surface-container p-6 relative">
+      <div class="flex justify-between items-center mb-6 flex-row-reverse">
+        <h3 class="font-headline-md text-on-surface">بیوگرافی فنی</h3>
+        <div class="flex gap-1">
+          <span class="w-2 h-2 rounded-full bg-[#30363D]"></span>
+          <span class="w-2 h-2 rounded-full bg-[#30363D]"></span>
+          <span class="w-2 h-2 rounded-full bg-[#30363D]"></span>
+        </div>
+      </div>
+      <div class="space-y-4 text-on-surface-variant leading-relaxed text-right">
+        <p>{{ $author.bio_paragraph1 }}</p>
+        {{ with $author.bio_paragraph2 }}<p>{{ . }}</p>{{ end }}
+      </div>
+      <div class="mt-8 pt-6 border-t border-[#30363D]">
+        <div class="flex items-center gap-3 flex-row-reverse">
+          <span class="material-symbols-outlined text-tertiary" style="font-variation-settings:'FILL' 0,'wght' 400,'GRAD' 0,'opsz' 24">bolt</span>
+          <p class="font-mono text-tertiary text-code-sm">{{ $author.philosophy_label }}</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- Stats Card -->
+    <div class="md:col-span-4 flex flex-col gap-6">
+      <div class="border border-[#30363D] bg-surface-container p-5">
+        <p class="font-mono text-[10px] text-slate-500 mb-4 uppercase">Core Stats</p>
+        <div class="space-y-4">
+          {{ range $author.stats }}
+          <div class="flex justify-between items-center gap-4">
+            <div class="flex-1 h-1 bg-[#30363D]">
+              <div class="{{ .color }} h-full" style="width: {{ .value }}%"></div>
+            </div>
+            <span class="text-on-surface-variant text-code-sm w-24 text-left font-mono">{{ .label }}</span>
+          </div>
+          {{ end }}
+        </div>
+      </div>
+      <div class="border border-[#30363D] bg-surface-container-high p-5 flex-1 flex flex-col justify-between">
+        <p class="font-mono text-[10px] text-slate-500 uppercase mb-4">Quick Contact</p>
+        <div class="space-y-3">
+          <a href="mailto:{{ $author.social.email }}" class="flex items-center gap-3 flex-row-reverse text-on-surface-variant hover:text-cyan-400 transition-colors font-mono text-xs">
+            <span class="material-symbols-outlined text-sm" style="font-variation-settings:'FILL' 0,'wght' 400,'GRAD' 0,'opsz' 24">mail</span>
+            {{ $author.social.email }}
+          </a>
+          {{ with $author.social.telegram_url }}
+          <a href="{{ . }}" class="flex items-center gap-3 flex-row-reverse text-on-surface-variant hover:text-cyan-400 transition-colors font-mono text-xs" rel="noopener noreferrer">
+            <span class="material-symbols-outlined text-sm" style="font-variation-settings:'FILL' 0,'wght' 400,'GRAD' 0,'opsz' 24">send</span>
+            {{ $author.social.telegram }}
+          </a>
+          {{ end }}
+          {{ with $author.social.github_url }}
+          <a href="{{ . }}" class="flex items-center gap-3 flex-row-reverse text-on-surface-variant hover:text-cyan-400 transition-colors font-mono text-xs" rel="noopener noreferrer">
+            <span class="material-symbols-outlined text-sm" style="font-variation-settings:'FILL' 0,'wght' 400,'GRAD' 0,'opsz' 24">code</span>
+            {{ $author.social.github }}
+          </a>
+          {{ end }}
+        </div>
+      </div>
+    </div>
+
+    <!-- Tech Stack -->
+    <div class="md:col-span-12 border border-[#30363D] bg-surface-container p-6">
+      <h3 class="font-headline-md text-on-surface mb-8 text-center">Stack &amp; Interests</h3>
+      <div class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-5 gap-4">
+        {{ range $tech }}
+        <div class="flex flex-col items-center justify-center p-6 border border-[#30363D] bg-surface-container-low hover:border-cyan-400 transition-colors group">
+          <span class="material-symbols-outlined text-3xl text-slate-500 group-hover:text-cyan-400 mb-3 transition-colors" style="font-variation-settings:'FILL' 0,'wght' 400,'GRAD' 0,'opsz' 24">{{ .icon }}</span>
+          <span class="font-mono text-sm font-bold text-center">{{ .name }}</span>
+        </div>
+        {{ end }}
+      </div>
+    </div>
+
+    <!-- Timeline -->
+    {{ if $timeline }}
+    <div class="md:col-span-12 border border-[#30363D] bg-surface-container-lowest p-8 relative">
+      <div class="absolute left-1/2 top-0 bottom-0 w-[1px] bg-[#30363D] hidden md:block"></div>
+      <h3 class="font-headline-md text-on-surface mb-12 relative z-10 text-right">نقشه راه سیستم</h3>
+      <div class="space-y-12">
+        {{ range $timeline }}
+        {{ if eq .side "left" }}
+        <div class="relative flex flex-col md:flex-row items-center gap-8 md:gap-0">
+          <div class="md:w-1/2 md:pl-12 text-center md:text-left">
+            <p class="font-mono text-secondary-container mb-1">{{ .period }}</p>
+            <h4 class="font-bold text-on-surface">{{ .role }}</h4>
+            <p class="text-on-surface-variant text-sm mt-2">{{ .description }}</p>
+          </div>
+          <div class="absolute left-1/2 -translate-x-1/2 w-4 h-4 bg-secondary-container border-4 border-background rounded-full z-10 hidden md:block"></div>
+          <div class="md:w-1/2 md:pr-12"></div>
+        </div>
+        {{ else }}
+        <div class="relative flex flex-col md:flex-row-reverse items-center gap-8 md:gap-0">
+          <div class="md:w-1/2 md:pr-12 text-center md:text-right">
+            <p class="font-mono text-tertiary mb-1">{{ .period }}</p>
+            <h4 class="font-bold text-on-surface">{{ .role }}</h4>
+            <p class="text-on-surface-variant text-sm mt-2">{{ .description }}</p>
+          </div>
+          <div class="absolute left-1/2 -translate-x-1/2 w-4 h-4 bg-tertiary border-4 border-background rounded-full z-10 hidden md:block"></div>
+          <div class="md:w-1/2 md:pl-12"></div>
+        </div>
+        {{ end }}
+        {{ end }}
+      </div>
+    </div>
+    {{ end }}
+
+  </div>
+
+  <!-- Terminal CTA -->
+  <section class="mt-16 bg-[#060f16] border border-cyan-400/30 p-4 font-mono">
+    <div class="flex items-center gap-2 mb-3 border-b border-[#30363D] pb-2 flex-row-reverse">
+      <span class="text-slate-500 ml-4 text-xs">{{ lower $author.handle }}@architect_os: ~/about</span>
+      <span class="w-3 h-3 rounded-full bg-[#27c93f]"></span>
+      <span class="w-3 h-3 rounded-full bg-[#ffbd2e]"></span>
+      <span class="w-3 h-3 rounded-full bg-[#ff5f56]"></span>
+    </div>
+    <div class="space-y-1 text-right text-xs">
+      <p class="text-secondary-container"><span class="text-slate-500">$</span> contact --open-channel</p>
+      <p class="text-slate-300">&gt;&gt; channel: <a href="/contact" class="underline hover:text-cyan-400">/contact</a></p>
+      <p class="text-slate-300">&gt;&gt; or run: <a href="mailto:{{ $author.social.email }}" class="text-secondary-container hover:underline">{{ $author.social.email }}</a></p>
+    </div>
+  </section>
+
+</main>
+{{ end }}
